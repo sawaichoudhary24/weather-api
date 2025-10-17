@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="main">
+        <h1>Simple Weather App</h1>
+
+        <form>
+            <input type="text" placeholder="Enter City Name" name="cityName">
+            <button>Sumit</button>
+
+
+        </form>
+
+        <div class="mainRes" id="response">
+           
+        </div>
+    </div>
+
+</body>
+
+<script>
+    let form = document.querySelector("form")
+
+    let divResponse=document.querySelector("#response")
+
+    // response.style.display="none"
+
+    form.addEventListener("submit", async (event) => {
+
+        let cityName = event.target.cityName.value
+        event.preventDefault()
+
+        let response = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${cityName}&appid=0f2fb94282ad6a3dbf2387c407b74806&units=metric`);
+
+        let finalRes = await response.json();
+
+        
+        console.log(finalRes);
+        
+        
+
+        //   response.style.display="block"
+
+           if(finalRes.cod=="404" || finalRes.cod=="400"){
+             response.innerHTML=`City Not Found`;
+           }
+           else{
+            
+            let {name,sys,weather,main}=finalRes
+
+       
+         divResponse.innerHTML=`
+
+            <h3>${name} <mark>${finalRes.sys.country}</mark></h3>
+
+            <h1>${main.temp}</h1>
+
+           <img src="https://openweathermap.org/img/w/${weather[0].icon}.png" alt="">
+           <p>${weather[0].description}</p>`
+           }
+
+    })
+
+
+
+
+</script>
+
+
+
+</html>
